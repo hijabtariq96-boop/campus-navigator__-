@@ -1,0 +1,540 @@
+const FALLBACK_CAMPUS_DATA = {
+  "campus": {
+    "name": "Emerson University Multan",
+    "city": "Multan, Punjab, Pakistan",
+    "query": "Emerson University Multan",
+    "mapsEmbedUrl": "https://maps.google.com/maps?q=Emerson%20University%20Multan&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    "mapsSearchUrl": "https://www.google.com/maps/search/?api=1&query=Emerson+University+Multan"
+  },
+  "locations": [
+    {
+      "id": "main-gate",
+      "name": "University Main Entrance",
+      "category": "Campus Landmarks",
+      "image": "images/entrance.jpg",
+      "alt": "Main entrance gate and landscaped palm trees at Emerson University Multan",
+      "block": "Main Gate & Entrance Plaza",
+      "floor": "Ground Level",
+      "description": "Primary entry point to Emerson University Multan featuring landscaped palms, security checkpoint, and direct access to central campus roads.",
+      "walkingGuide": "Enter through the main gate and follow the central avenue toward the Main Building and academic blocks.",
+      "mapQuery": "Emerson University Multan Main Gate"
+    },
+    {
+      "id": "main-building",
+      "name": "University Main Building",
+      "category": "Administration & Halls",
+      "image": "images/main-building.jpg",
+      "alt": "Facade of the Main Building at Emerson University Multan",
+      "block": "Central Administrative & Academic Block",
+      "floor": "Ground & Upper Floors",
+      "description": "Iconic campus building housing key administrative offices, student support desks, and central academic corridors.",
+      "walkingGuide": "Proceed straight along the main campus drive from the entrance to reach the Main Building facade.",
+      "mapQuery": "Emerson University Multan Main Building"
+    },
+    {
+      "id": "al-ghazali-hall",
+      "name": "Al-Ghazali Hall",
+      "category": "Administration & Halls",
+      "image": "images/al-ghazali-hall.jpg",
+      "alt": "Front view of Al-Ghazali Hall at Emerson University Multan",
+      "block": "Al-Ghazali Hall Wing",
+      "floor": "Ground & Upper Levels",
+      "description": "Prominent campus hall used for academic gatherings, seminars, student assemblies, and departmental coordination.",
+      "walkingGuide": "Located in the central campus zone near the academic wings and paved walkways.",
+      "mapQuery": "Al-Ghazali Hall Emerson University Multan"
+    },
+    {
+      "id": "computer-science",
+      "name": "Department of Computer Science & Technologies",
+      "category": "Academic Departments",
+      "image": "images/computer-science.jpg",
+      "alt": "Department of Computer Science and Technologies building at Emerson University Multan",
+      "block": "Computing & IT Block",
+      "floor": "Ground & First Floor",
+      "description": "Dedicated department for computer science and information technology programs, programming instruction, and student project work.",
+      "walkingGuide": "Head toward the computing block along the inner campus path; classrooms and labs are organized across ground and upper levels.",
+      "mapQuery": "Department of Computer Science Emerson University Multan"
+    },
+    {
+      "id": "emerging-computing",
+      "name": "Faculty of Computing & Emerging Technologies",
+      "category": "Academic Departments",
+      "image": "images/emerging-computing.jpg",
+      "alt": "Faculty of Computing and Emerging Technologies building at Emerson University Multan",
+      "block": "Emerging Technologies Block",
+      "floor": "Ground Level",
+      "description": "Academic block supporting modern computing disciplines, practical labs, and collaborative technical learning.",
+      "walkingGuide": "Follow the central walkway to the Faculty of Computing & Emerging Technologies front plaza.",
+      "mapQuery": "Faculty of Computing Emerson University Multan"
+    },
+    {
+      "id": "business-administration",
+      "name": "Department of Business & Public Administration",
+      "category": "Academic Departments",
+      "image": "images/business-administration.jpg",
+      "alt": "Department of Business and Public Administration building at Emerson University Multan",
+      "block": "Commerce, Business & Administration Block",
+      "floor": "Ground & Upper Floors",
+      "description": "Home to business administration, commerce, economics, and public administration academic programs and faculty offices.",
+      "walkingGuide": "Walk along the shaded campus pathway to the Business & Public Administration entrance steps.",
+      "mapQuery": "Business Administration Emerson University Multan"
+    },
+    {
+      "id": "mathematics-statistics",
+      "name": "Department of Mathematics & Statistics",
+      "category": "Academic Departments",
+      "image": "images/mathematics-statistics.jpg",
+      "alt": "Department of Mathematics and Statistics building at Emerson University Multan",
+      "block": "Mathematical Sciences Block",
+      "floor": "Ground & First Floor",
+      "description": "Academic department offering foundational and advanced coursework in mathematics, discrete structures, and statistics.",
+      "walkingGuide": "Reach the Mathematical Sciences block via the academic corridor and select the ground or first-floor rooms.",
+      "mapQuery": "Mathematics Department Emerson University Multan"
+    },
+    {
+      "id": "english-department",
+      "name": "Department of English",
+      "category": "Academic Departments",
+      "image": "images/english-department.jpg",
+      "alt": "Department of English arched building at Emerson University Multan",
+      "block": "Humanities & English Block",
+      "floor": "Ground & First Floor",
+      "description": "Arched academic building hosting English literature, language, and communication classes along with faculty offices.",
+      "walkingGuide": "Walk past the central lawns to the arched facade of the Department of English.",
+      "mapQuery": "English Department Emerson University Multan"
+    },
+    {
+      "id": "media-creative-arts",
+      "name": "Media, Creative Arts & Global Political Studies",
+      "category": "Academic Departments",
+      "image": "images/media-creative-arts.jpg",
+      "alt": "Media, Creative Arts and Global Political Studies building at Emerson University Multan",
+      "block": "Media, Arts & Political Studies Block",
+      "floor": "Ground & First Floor",
+      "description": "Modern multi-bay academic block serving students in media studies, creative arts, and global political studies.",
+      "walkingGuide": "Locate the block beside the green lawn area and enter through the ground or upper balcony access.",
+      "mapQuery": "Emerson University Multan"
+    },
+    {
+      "id": "cafeteria",
+      "name": "Campus Cafeteria",
+      "category": "Student Facilities",
+      "image": "images/cafeteria.jpg",
+      "alt": "Campus Cafeteria building and menu board at Emerson University Multan",
+      "block": "Student Dining Area",
+      "floor": "Ground Level",
+      "description": "Student refreshment and dining spot offering snacks, beverages, and seating breaks between classes.",
+      "walkingGuide": "Follow the campus footpath near the shaded trees to reach the student cafeteria.",
+      "mapQuery": "Cafeteria Emerson University Multan"
+    },
+    {
+      "id": "bank",
+      "name": "Campus Bank & Corridor Wing",
+      "category": "Student Facilities",
+      "image": "images/bank.jpg",
+      "alt": "Campus Bank corridor and entrance at Emerson University Multan",
+      "block": "Banking & Corridor Wing",
+      "floor": "Ground Level",
+      "description": "On-campus banking access point supporting fee payments and routine financial transactions for students and staff.",
+      "walkingGuide": "Enter the covered corridor wing at ground level to locate the banking desk.",
+      "mapQuery": "Bank Emerson University Multan"
+    },
+    {
+      "id": "dispensary",
+      "name": "Campus Dispensary",
+      "category": "Student Facilities",
+      "image": "images/dispensary.jpg",
+      "alt": "Campus Dispensary entrance door and signage at Emerson University Multan",
+      "block": "Health & First-Aid Wing",
+      "floor": "Ground Level",
+      "description": "On-campus medical dispensary providing basic first-aid and health support during university hours.",
+      "walkingGuide": "Proceed to the ground-floor health wing and look for the Dispensary signage above the entrance.",
+      "mapQuery": "Dispensary Emerson University Multan"
+    },
+    {
+      "id": "print-shop",
+      "name": "Campus Print & Copy Shop",
+      "category": "Student Facilities",
+      "image": "images/print-shop.jpg",
+      "alt": "Campus Print Shop building surrounded by trees at Emerson University Multan",
+      "block": "Printing & Stationery Wing",
+      "floor": "Ground Level",
+      "description": "Convenient campus printing and copying facility for lecture notes, assignments, and academic documents.",
+      "walkingGuide": "Walk along the shaded path near the trees to reach the campus print shop.",
+      "mapQuery": "Emerson University Multan"
+    },
+    {
+      "id": "sports-ground",
+      "name": "Main Sports & Play Ground",
+      "category": "Sports & Grounds",
+      "image": "images/sports-ground.jpg",
+      "alt": "Main Sports and Play Ground with court and net at Emerson University Multan",
+      "block": "Outdoor Athletics & Play Ground",
+      "floor": "Open Ground",
+      "description": "Open outdoor sports and recreational ground supporting physical activity, court games, and student athletics.",
+      "walkingGuide": "Head toward the open sports ground area for outdoor athletic and recreational activities.",
+      "mapQuery": "Sports Ground Emerson University Multan"
+    },
+    {
+      "id": "girls-ground",
+      "name": "Girls Ground & Campus Lawn",
+      "category": "Sports & Grounds",
+      "image": "images/girls-ground.jpg",
+      "alt": "Girls Ground green lawn and globe monument with palm trees at Emerson University Multan",
+      "block": "Girls Ground & Lawn Area",
+      "floor": "Open Ground",
+      "description": "Green campus lawn and recreational ground featuring palm trees and open space for students.",
+      "walkingGuide": "Follow the garden path to the lawn area near the campus globe landmark.",
+      "mapQuery": "Emerson University Multan"
+    },
+    {
+      "id": "library",
+      "name": "Central Study & Reference Wing",
+      "category": "Academic Facilities",
+      "image": "images/library.jpg",
+      "alt": "Central Study and Reference Wing at Emerson University Multan",
+      "block": "Central Academic & Study Wing",
+      "floor": "Ground & Upper Floors",
+      "description": "Quiet academic reading and study wing supporting individual coursework preparation and reference reading.",
+      "walkingGuide": "Access via the central academic corridor near the Main Building.",
+      "mapQuery": "Library Emerson University Multan"
+    },
+    {
+      "id": "computer-lab",
+      "name": "Computer & Programming Laboratory",
+      "category": "Laboratories & Classrooms",
+      "image": "images/computer-lab.jpg",
+      "alt": "Computer and Programming Laboratory block at Emerson University Multan",
+      "block": "Computing & Lab Block",
+      "floor": "Ground & First Floor",
+      "description": "Practical computing lab environment for coding exercises, C++ programming practice, and project demonstrations.",
+      "walkingGuide": "Located within the computing block; check lab schedule signage outside each lab room.",
+      "mapQuery": "Computer Lab Emerson University Multan"
+    },
+    {
+      "id": "chemistry-lab",
+      "name": "Science & Analytical Laboratory",
+      "category": "Laboratories & Classrooms",
+      "image": "images/chemistry-lab.jpg",
+      "alt": "Science and Analytical Laboratory block at Emerson University Multan",
+      "block": "Science & Technical Lab Block",
+      "floor": "Ground Level",
+      "description": "Laboratory wing designated for practical science experiments, structured lab sessions, and applied coursework.",
+      "walkingGuide": "Proceed to the technical laboratory block and follow room indicators for scheduled practicals.",
+      "mapQuery": "Emerson University Multan"
+    },
+    {
+      "id": "classroom",
+      "name": "Departmental Classrooms & Lecture Rooms",
+      "category": "Laboratories & Classrooms",
+      "image": "images/classroom.jpg",
+      "alt": "Departmental Classrooms and Lecture Rooms at Emerson University Multan",
+      "block": "Academic Teaching Wings",
+      "floor": "Ground & First Floor",
+      "description": "Departmental classrooms and tutorial rooms where daily lectures, discussions, and coursework sessions take place.",
+      "walkingGuide": "Select your department building first, then follow floor and room numbers for your scheduled class.",
+      "mapQuery": "Emerson University Multan"
+    }
+  ],
+  "facilities": [
+    {
+      "id": "fac-library",
+      "title": "Study & Reference Wing",
+      "image": "images/library.jpg",
+      "alt": "Study and Reference Wing at Emerson University Multan",
+      "summary": "Dedicated academic reading and study access near the central campus hub."
+    },
+    {
+      "id": "fac-computer-lab",
+      "title": "Computer Laboratory",
+      "image": "images/computer-lab.jpg",
+      "alt": "Computer Laboratory at Emerson University Multan",
+      "summary": "Practical computing sessions for programming, coursework, and lab exercises."
+    },
+    {
+      "id": "fac-chemistry-lab",
+      "title": "Science Laboratory",
+      "image": "images/chemistry-lab.jpg",
+      "alt": "Science Laboratory at Emerson University Multan",
+      "summary": "Structured laboratory environment for applied and experimental coursework."
+    },
+    {
+      "id": "fac-classroom",
+      "title": "Classrooms & Lecture Halls",
+      "image": "images/classroom.jpg",
+      "alt": "Classrooms and Lecture Halls at Emerson University Multan",
+      "summary": "Departmental lecture and discussion rooms across ground and upper floors."
+    },
+    {
+      "id": "fac-cafeteria",
+      "title": "Campus Cafeteria",
+      "image": "images/cafeteria.jpg",
+      "alt": "Campus Cafeteria at Emerson University Multan",
+      "summary": "Refreshments, light meals, and casual seating for students between classes."
+    },
+    {
+      "id": "fac-bank",
+      "title": "On-Campus Bank",
+      "image": "images/bank.jpg",
+      "alt": "On-Campus Bank at Emerson University Multan",
+      "summary": "Convenient financial and fee-related services within the campus corridor."
+    },
+    {
+      "id": "fac-dispensary",
+      "title": "Medical Dispensary",
+      "image": "images/dispensary.jpg",
+      "alt": "Medical Dispensary at Emerson University Multan",
+      "summary": "Basic health and first-aid support available on campus during university hours."
+    },
+    {
+      "id": "fac-print-shop",
+      "title": "Print & Copy Shop",
+      "image": "images/print-shop.jpg",
+      "alt": "Print and Copy Shop at Emerson University Multan",
+      "summary": "Printing and photocopying support for notes, assignments, and academic files."
+    }
+  ]
+};
+
+let campusData = FALLBACK_CAMPUS_DATA;
+let activeCategory = "All";
+let searchQuery = "";
+
+const fromSelect = document.getElementById("fromSelect");
+const toSelect = document.getElementById("toSelect");
+const routeForm = document.getElementById("routeForm");
+const resetRouteBtn = document.getElementById("resetRouteBtn");
+const statusBanner = document.getElementById("statusBanner");
+const destImage = document.getElementById("destImage");
+const destCategory = document.getElementById("destCategory");
+const destName = document.getElementById("destName");
+const destMeta = document.getElementById("destMeta");
+const destDesc = document.getElementById("destDesc");
+const destWalkingGuide = document.getElementById("destWalkingGuide");
+const externalMapLink = document.getElementById("externalMapLink");
+const googleMapFrame = document.getElementById("googleMapFrame");
+const mapCaptionText = document.getElementById("mapCaptionText");
+const searchInput = document.getElementById("searchInput");
+const clearSearchBtn = document.getElementById("clearSearchBtn");
+const categoryFilters = document.getElementById("categoryFilters");
+const resultsSummary = document.getElementById("resultsSummary");
+const locationsGrid = document.getElementById("locationsGrid");
+const facilitiesGrid = document.getElementById("facilitiesGrid");
+const navToggle = document.getElementById("navToggle");
+const mainNav = document.getElementById("mainNav");
+
+function buildGoogleMapsEmbedUrl(queryText) {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(queryText)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+}
+
+function buildGoogleMapsSearchUrl(queryText) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryText)}`;
+}
+
+function populateSelects(locations) {
+  fromSelect.innerHTML = "";
+  toSelect.innerHTML = "";
+
+  locations.forEach((loc) => {
+    const optFrom = document.createElement("option");
+    optFrom.value = loc.id;
+    optFrom.textContent = loc.name;
+    fromSelect.appendChild(optFrom);
+
+    const optTo = document.createElement("option");
+    optTo.value = loc.id;
+    optTo.textContent = loc.name;
+    toSelect.appendChild(optTo);
+  });
+
+  fromSelect.value = "main-gate";
+  toSelect.value = "computer-science";
+}
+
+function updateDestinationView(fromLoc, toLoc, customMessage) {
+  destImage.src = toLoc.image;
+  destImage.alt = toLoc.alt || toLoc.name;
+  destCategory.textContent = toLoc.category;
+  destName.textContent = toLoc.name;
+  destMeta.textContent = `${toLoc.block} • ${toLoc.floor}`;
+  destDesc.textContent = toLoc.description;
+  destWalkingGuide.textContent = toLoc.walkingGuide;
+
+  const queryText = toLoc.mapQuery || `${toLoc.name} Emerson University Multan`;
+  externalMapLink.href = buildGoogleMapsSearchUrl(queryText);
+  googleMapFrame.src = buildGoogleMapsEmbedUrl(queryText);
+  mapCaptionText.textContent = `Viewing: ${toLoc.name} — Emerson University Multan`;
+
+  if (customMessage) {
+    statusBanner.textContent = customMessage;
+    statusBanner.classList.add("warning");
+  } else {
+    statusBanner.textContent = `Route selected from ${fromLoc.name} to ${toLoc.name}.`;
+    statusBanner.classList.remove("warning");
+  }
+}
+
+function selectDestinationById(locId, shouldScroll) {
+  const target = campusData.locations.find((item) => item.id === locId);
+  if (!target) return;
+  const origin = campusData.locations.find((item) => item.id === fromSelect.value) || campusData.locations[0];
+  toSelect.value = target.id;
+  updateDestinationView(origin, target);
+  if (shouldScroll) {
+    document.getElementById("navigator").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function renderLocations() {
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filtered = campusData.locations.filter((loc) => {
+    const matchesCategory = activeCategory === "All" || loc.category === activeCategory;
+    const searchableText = `${loc.name} ${loc.category} ${loc.block} ${loc.floor} ${loc.description}`.toLowerCase();
+    const matchesSearch = !normalizedQuery || searchableText.includes(normalizedQuery);
+    return matchesCategory && matchesSearch;
+  });
+
+  resultsSummary.textContent =
+    `Showing ${filtered.length} of ${campusData.locations.length} campus locations` +
+    (activeCategory !== "All" ? ` in "${activeCategory}"` : "") +
+    (normalizedQuery ? ` matching "${searchQuery.trim()}"` : "") +
+    ".";
+
+  locationsGrid.innerHTML = "";
+
+  if (filtered.length === 0) {
+    locationsGrid.innerHTML = `
+      <div class="empty-state">
+        <h3>No Matching Locations Found</h3>
+        <p>Try a different keyword or reset the category filter to view all campus locations.</p>
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach((loc) => {
+    const card = document.createElement("article");
+    card.className = "location-card";
+    card.innerHTML = `
+      <img src="${loc.image}" alt="${loc.alt || loc.name}" class="card-img" loading="lazy" />
+      <div class="card-body">
+        <span class="card-category">${loc.category}</span>
+        <h3 class="card-title">${loc.name}</h3>
+        <p class="card-meta">${loc.block} • ${loc.floor}</p>
+        <p class="card-desc">${loc.description}</p>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary btn-small" data-select-id="${loc.id}">Show on Map &amp; Route</button>
+          <a href="${buildGoogleMapsSearchUrl(loc.mapQuery || loc.name + " Emerson University Multan")}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">Google Maps</a>
+        </div>
+      </div>
+    `;
+    locationsGrid.appendChild(card);
+  });
+
+  locationsGrid.querySelectorAll("[data-select-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectDestinationById(btn.getAttribute("data-select-id"), true);
+    });
+  });
+}
+
+function renderFacilities() {
+  facilitiesGrid.innerHTML = "";
+  campusData.facilities.forEach((fac) => {
+    const card = document.createElement("article");
+    card.className = "facility-card";
+    card.innerHTML = `
+      <img src="${fac.image}" alt="${fac.alt || fac.title}" class="card-img" loading="lazy" />
+      <div class="card-body">
+        <span class="card-category">Campus Facility</span>
+        <h3 class="card-title">${fac.title}</h3>
+        <p class="card-desc">${fac.summary}</p>
+      </div>
+    `;
+    facilitiesGrid.appendChild(card);
+  });
+}
+
+async function initApp() {
+  try {
+    const response = await fetch("campus_data.json");
+    if (response.ok) {
+      const parsed = await response.json();
+      if (parsed && Array.isArray(parsed.locations) && parsed.locations.length > 0) {
+        campusData = parsed;
+      }
+    }
+  } catch (err) {
+    campusData = FALLBACK_CAMPUS_DATA;
+  }
+
+  document.getElementById("totalLocationsCount").textContent = String(campusData.locations.length);
+  document.getElementById("totalFacilitiesCount").textContent = String(campusData.facilities.length);
+
+  populateSelects(campusData.locations);
+  const initialFrom = campusData.locations.find((l) => l.id === "main-gate") || campusData.locations[0];
+  const initialTo = campusData.locations.find((l) => l.id === "computer-science") || campusData.locations[0];
+  updateDestinationView(initialFrom, initialTo);
+
+  renderLocations();
+  renderFacilities();
+}
+
+routeForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const fromLoc = campusData.locations.find((l) => l.id === fromSelect.value);
+  const toLoc = campusData.locations.find((l) => l.id === toSelect.value);
+  if (!fromLoc || !toLoc) return;
+
+  if (fromLoc.id === toLoc.id) {
+    updateDestinationView(
+      fromLoc,
+      toLoc,
+      `Starting point and destination are both set to ${toLoc.name}. Choose another location if you want to compare routes.`
+    );
+  } else {
+    updateDestinationView(fromLoc, toLoc);
+  }
+});
+
+resetRouteBtn.addEventListener("click", () => {
+  fromSelect.value = "main-gate";
+  toSelect.value = "computer-science";
+  const fromLoc = campusData.locations.find((l) => l.id === "main-gate") || campusData.locations[0];
+  const toLoc = campusData.locations.find((l) => l.id === "computer-science") || campusData.locations[0];
+  updateDestinationView(fromLoc, toLoc);
+});
+
+searchInput.addEventListener("input", (event) => {
+  searchQuery = event.target.value;
+  renderLocations();
+});
+
+clearSearchBtn.addEventListener("click", () => {
+  searchQuery = "";
+  searchInput.value = "";
+  renderLocations();
+});
+
+categoryFilters.querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    categoryFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCategory = btn.getAttribute("data-category");
+    renderLocations();
+  });
+});
+
+navToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  navToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+mainNav.querySelectorAll(".nav-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+document.addEventListener("DOMContentLoaded", initApp);
